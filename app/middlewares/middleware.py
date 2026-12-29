@@ -1,6 +1,6 @@
 from langchain.agents.middleware import before_agent, before_model, after_model, after_agent, AgentState
 from langgraph.runtime import Runtime
-from langchain.messages import HumanMessage, AIMessage, SystemMessage
+from langchain.messages import AIMessage
 
 
 @before_agent
@@ -16,7 +16,7 @@ def block_bad_requests(state: AgentState, runtime: Runtime):
     text = state["messages"][-1]
     if any(word in text for word in to_be_blocked_words):
         return {
-            "messages": [HumanMessage("Request Blocked")],
+            "messages": [AIMessage("Request Blocked")],
             "jump_to": "end"
         }
     return None
@@ -34,7 +34,7 @@ def log_model_end(state: AgentState, runtime: Runtime):
     return None
 
 
-@before_agent
+@after_agent
 def log_agent_end(state: AgentState, runtime: Runtime):
     print("Agent Run Completed")
     return None
