@@ -25,16 +25,16 @@ researchAgent = create_agent(
 
 
 class ResearchAgent(BaseModel):
-    topicName: str = Field(description="Topic to research")
+    query: str = Field(description="User Query")
 
 
 @tool(args_schema=ResearchAgent)
-def researchTopic_SubAgent(topicName: str):
+def researchTopic_SubAgent(query: str):
     """Use this Subagent to do a research on the topic"""
-    print("Line 23: Invoking SubAgent - research_SubAgent - ", topicName)
+    print("Line 23: Invoking SubAgent - research_SubAgent - ", query)
 
     prompt = researchTemplates["researchTopic"].invoke(
-        {"topic_to_be_researched": topicName})
+        {"topic_to_be_researched": query})
 
     result = researchAgent.invoke({"messages": [HumanMessage(prompt.text)]})
     # print(result["messages"][-1])
