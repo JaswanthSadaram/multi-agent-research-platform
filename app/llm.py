@@ -41,8 +41,11 @@ def main():
             break
         result = agent.invoke(
             {"messages": [{"role": "user", "content": i}]}, config=config)
-        print("Research Result - Line 30: ",
-              result["messages"][-1], '\n', type(result))
+        # print("Research Result - Line 30: ",
+        #       result["messages"][-1], '\n', type(result))
+
+        print("Agent:", result["messages"][-1].content)
+
         runs += 1
 
 

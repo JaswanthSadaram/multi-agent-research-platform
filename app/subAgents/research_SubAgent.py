@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from promptTemplates.promptTemplates import researchTemplates
 from langchain.chat_models import init_chat_model
 from middlewares.middleware import log_agent_start, log_model_start, log_model_end, log_agent_end, block_bad_requests
+from langchain.agents.middleware import ToolCallLimitMiddleware
 
 load_dotenv()
 
@@ -19,7 +20,7 @@ researchAgent = create_agent(
     - You need to use the available tools and research about the requested topic. 
     - Incase of ambiguity, return your assumptions or report whats unclear.
     - Incase if you are not able to utilize any tools that you are provided with, return the same instead of throwing error.""",
-    middleware=[log_agent_start, block_bad_requests,
+    middleware=[ToolCallLimitMiddleware(tool_name="webResearch", run_limit=3), log_agent_start, block_bad_requests,
                 log_model_start, log_model_end, log_agent_end]
 )
 

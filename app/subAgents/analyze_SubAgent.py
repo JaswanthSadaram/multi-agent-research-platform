@@ -25,7 +25,7 @@ class AnalyzeReport(BaseModel):
 
 
 @tool(args_schema=AnalyzeReport)
-def analyzeReports_SubAgent(topicOneResearchContent: str, topicTwoResearchContent: str | None, topicThreeResearchContent: str | None):
+def analyzeReports_SubAgent(topicOneResearchContent: str):
     """This tool is used to analyze the Researched Content and Provide a brief output to the enduser"""
     prompt = analyzeTemplates["analyzeTheTopic"].invoke({
         "researched_content": topicOneResearchContent

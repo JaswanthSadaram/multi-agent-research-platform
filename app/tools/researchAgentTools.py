@@ -22,5 +22,10 @@ class WebResearch(BaseModel):
 def webResearch(query: str):
     """Use this tool to research about the topic."""
     webResult = tavily_search.invoke({"query": query})
-    print("Line 22", webResult)
-    return """"""
+    results = webResult.get("results", [])
+    print(f"[webResearch] {query} -> {len(results)} results")
+    if not results:
+        return "No results found."
+    return "\n\n".join(
+        f"{r['title']}\n{r['url']}\n{r['content'][:1000]}" for r in results
+    )
