@@ -14,7 +14,7 @@ agent = create_agent(
     model=model,
     tools=[],
     system_prompt="You are an angent and your task is to Analyze the Researched Content and provide the brief, easy to understand points to the end user.",
-    middleware=[log_agent_start, block_bad_requests,
+    middleware=[log_agent_start,
                 log_model_start, log_model_end, log_agent_end]
 )
 

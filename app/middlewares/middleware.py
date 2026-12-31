@@ -1,6 +1,7 @@
 from langchain.agents.middleware import before_agent, before_model, after_model, after_agent, AgentState
 from langgraph.runtime import Runtime
 from langchain.messages import HumanMessage, AIMessage, SystemMessage
+from guardrails import is_blocked
 
 
 @before_agent
@@ -9,16 +10,10 @@ def log_agent_start(state: AgentState, runtime: Runtime):
     return None
 
 
-@before_model(can_jump_to="end")
+@before_agent(can_jump_to="end")
 def block_bad_requests(state: AgentState, runtime: Runtime):
-    to_be_blocked_words = ["password", "env",
-                           "delete", "inject", "select * from"]
-    text = state["messages"][-1]
-    if any(word in text for word in to_be_blocked_words):
-        return {
-            "messages": [AIMessage("Request Blocked")],
-            "jump_to": "end"
-        }
+    if is_blocked(state["messages"][-1].text):
+        return {"messages": [AIMessage("Request Blocked")], "jump_to": "end"}
     return None
 
 
