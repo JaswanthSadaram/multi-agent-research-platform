@@ -1,0 +1,16 @@
+# Start: docker compose --env-file app/.env up -d
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: research
+      POSTGRES_DB: research
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "python setup_env.py" in the app folder first}
+    ports:
+      - "127.0.0.1:5432:5432" # reachable from this computer only
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:

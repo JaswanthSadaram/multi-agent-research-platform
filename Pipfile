@@ -8,8 +8,15 @@ langchain = "*"
 python-dotenv = "*"
 langchain-groq = "*"
 langchain-tavily = "*"
+fastapi = "*"
+uvicorn = "*"
+sqlalchemy = "*"
+psycopg = {extras = ["binary"], version = "*"}
+itsdangerous = "*"
 
 [dev-packages]
+pytest = "*"
+httpx = "*"
 
 [requires]
 python_version = "3.14"

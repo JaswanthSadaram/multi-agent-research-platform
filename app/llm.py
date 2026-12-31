@@ -12,24 +12,29 @@ from middlewares.middleware import log_agent_start, log_model_start, log_model_e
 load_dotenv()
 
 
-def main():
+def build_agent(checkpointer=None):
+    """Used by both the command line (below) and the web API (api.py)."""
     MasterAgentSystemPrompt = f"""
     You are the research agent helping the users to research, analyze and return the final Report to the users.
-    - Incase of ambiguity, ask the user
+    - Incase of ambiguity, state your assumption and continue.
     - Utilize the suitable tools to research, analyze and build a proper report. 
     - today's date is {date.today()}
     """
 
     model = init_chat_model(model="groq:openai/gpt-oss-20b",
                             max_retries=3, max_tokens=4000)
-    agent = create_agent(
+    return create_agent(
         model=model,
         tools=[researchTopic_SubAgent, analyzeReports_SubAgent],
         system_prompt=MasterAgentSystemPrompt,
-        checkpointer=InMemorySaver(),
+        checkpointer=checkpointer,
         middleware=[log_agent_start, block_bad_requests,
                     log_model_start, log_model_end, log_agent_end]
     )
+
+
+def main():
+    agent = build_agent(InMemorySaver())
     config = {"configurable": {"thread_id": "1"}}
 
     runs = 0
