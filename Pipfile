@@ -13,10 +13,11 @@ uvicorn = "*"
 sqlalchemy = "*"
 psycopg = {extras = ["binary"], version = "*"}
 itsdangerous = "*"
+exa-py = "*"
 
 [dev-packages]
-pytest = "*"
 httpx = "*"
+pytest = "*"
 
 [requires]
 python_version = "3.14"

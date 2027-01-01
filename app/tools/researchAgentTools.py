@@ -2,12 +2,15 @@ from langchain.tools import tool
 from pydantic import BaseModel, Field
 from langchain_tavily import TavilySearch
 from dotenv import load_dotenv
+from exa_py import Exa
+import os
 
 load_dotenv()
 
+exa = Exa(os.environ["EXA_API_KEY"])
 
-tavily_search = TavilySearch(
-    max_results=5, topic="general", include_answer=True, search_depth="advanced")
+# tavily_search = TavilySearch(
+#     max_results=5, topic="general", include_answer=True, search_depth="advanced")
 
 
 class WebResearch(BaseModel):
@@ -20,12 +23,16 @@ class WebResearch(BaseModel):
 
 @tool(args_schema=WebResearch)
 def webResearch(query: str):
-    """Use this tool to research about the topic."""
-    webResult = tavily_search.invoke({"query": query})
-    results = webResult.get("results", [])
-    print(f"[webResearch] {query} -> {len(results)} results")
-    if not results:
+    """Search the web for current information on a topic.
+    Use a full, descriptive question, not just keywords."""
+    try:
+        res = exa.search(query, num_results=5, contents={
+                         "highlights": {"max_characters": 800}})
+    except Exception as e:
+        return f"Search failed: {e}"
+    if not res.results:
         return "No results found."
     return "\n\n".join(
-        f"{r['title']}\n{r['url']}\n{r['content'][:1000]}" for r in results
+        f"Title: {r.title}\nURL: {r.url}\n" + "\n".join(r.highlights or [])
+        for r in res.results
     )
